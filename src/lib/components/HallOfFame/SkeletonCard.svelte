@@ -1,5 +1,5 @@
 <script lang="ts">
-	import PlaceholderImage from '$lib/components/App/_PlaceholderImage.svelte';
+	import PlaceholderImage from '#lib/components/App/_PlaceholderImage.svelte';
 </script>
 
 <div class="flex flex-col gap-2 w-full">

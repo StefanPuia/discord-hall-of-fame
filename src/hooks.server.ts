@@ -1,6 +1,5 @@
-import { sequence } from '@sveltejs/kit/hooks';
-import type { Handle } from '@sveltejs/kit';
-import { auth } from '$lib/server/lucia';
+import { sequence, type Handle } from '@sveltejs/kit/hooks';
+import { auth } from '#lib/server/lucia.ts';
 import type {
 	RegisteredDatabaseSessionAttributes,
 	RegisteredDatabaseUserAttributes,
@@ -22,14 +21,14 @@ const luciaHandle: Handle = async ({ event, resolve }) => {
 		// sveltekit types deviates from the de-facto standard
 		// you can use 'as any' too
 		event.cookies.set(sessionCookie.name, sessionCookie.value, {
-			path: '.',
+			path: '/',
 			...sessionCookie.attributes
 		});
 	}
 	if (!session) {
 		const sessionCookie = auth.createBlankSessionCookie();
 		event.cookies.set(sessionCookie.name, sessionCookie.value, {
-			path: '.',
+			path: '/',
 			...sessionCookie.attributes
 		});
 	}

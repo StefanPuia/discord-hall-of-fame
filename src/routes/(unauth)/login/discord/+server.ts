@@ -1,7 +1,7 @@
 import type { RequestEvent } from '@sveltejs/kit';
 import { redirect } from '@sveltejs/kit';
 import { generateState } from 'arctic';
-import { DISCORD_SCOPES, discordAuth } from '$lib/server/lucia';
+import { DISCORD_SCOPES, discordAuth } from '#lib/server/lucia.ts';
 
 export function GET(event: RequestEvent): Promise<Response> {
 	const state = generateState();
@@ -15,5 +15,5 @@ export function GET(event: RequestEvent): Promise<Response> {
 		sameSite: 'lax'
 	});
 
-	redirect(302, url.toString());
+	redirect(302, url.toString(), { external: ['https://discord.com'] });
 }

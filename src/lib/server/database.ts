@@ -1,7 +1,7 @@
 import { Collection, MongoClient } from 'mongodb';
-import { env } from '$env/dynamic/private';
-import { building } from '$app/environment';
-import type { DiscordGuild } from '$lib/types';
+import { MONGODB_CONNECTION_STRING, MONGODB_DATABASE } from '$app/env/private';
+import { building } from '$app/env';
+import type { DiscordGuild } from '#lib/types.ts';
 import { generateIdFromEntropySize } from 'lucia';
 
 export interface UserDoc {
@@ -43,7 +43,7 @@ class Database {
 		if (building) {
 			return 'mongodb://root:root@localhost:27017/';
 		}
-		return env.MONGODB_CONNECTION_STRING!;
+		return MONGODB_CONNECTION_STRING!;
 	}
 
 	public static get() {
@@ -51,7 +51,7 @@ class Database {
 			Database.instance = new MongoClient(Database.getConnectionString());
 			Database.instance.connect().catch(console.error);
 		}
-		return Database.instance.db(env.MONGODB_DATABASE);
+		return Database.instance.db(MONGODB_DATABASE);
 	}
 }
 

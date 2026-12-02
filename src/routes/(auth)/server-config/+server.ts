@@ -1,6 +1,6 @@
 import { error, redirect, type RequestEvent } from '@sveltejs/kit';
-import { isUserOwner } from '$lib/server/discord-bot';
-import { Server } from '$lib/server/database';
+import { isUserOwner } from '#lib/server/discord-bot.ts';
+import { Server } from '#lib/server/database.ts';
 import { generateIdFromEntropySize } from 'lucia';
 
 export async function POST(event: RequestEvent) {

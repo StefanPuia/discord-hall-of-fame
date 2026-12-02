@@ -1,11 +1,14 @@
 import {
 	getMessage as getDiscordMessage,
 	getMessages as getDiscordMessages
-} from '$lib/server/discord-bot';
-import { getMessage as getDbMessage, getMessages as getDbMessages } from '$lib/server/repository';
-import type { HofMessage } from '$lib/types';
+} from '#lib/server/discord-bot.ts';
+import {
+	getMessage as getDbMessage,
+	getMessages as getDbMessages
+} from '#lib/server/repository.ts';
+import type { HofMessage } from '#lib/types.ts';
 import { error } from '@sveltejs/kit';
-import { getSignedURL } from '$lib/server/blob-service';
+import { getSignedURL } from '#lib/server/blob-service.ts';
 
 export const correlate = async (guildChannel: string, messageId: string): Promise<HofMessage> => {
 	const [discordResult, dbResult] = await Promise.allSettled([

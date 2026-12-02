@@ -1,4 +1,4 @@
-import type { DiscordGuild } from '$lib/types';
+import type { DiscordGuild } from '#lib/types.ts';
 
 export const discordGuildMapper = <T extends DiscordGuild>({
 	id,

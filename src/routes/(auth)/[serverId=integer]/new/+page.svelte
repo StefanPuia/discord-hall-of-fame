@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Button, Input, Label } from 'flowbite-svelte';
 	import { enhance } from '$app/forms';
-	import { formatDate } from '$lib/display';
+	import { formatDate } from '#lib/display.ts';
 
 	const today = formatDate(new Date());
 </script>

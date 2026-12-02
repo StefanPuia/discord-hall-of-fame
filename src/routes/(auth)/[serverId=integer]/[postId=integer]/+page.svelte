@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import SkeletonCard from '$lib/components/HallOfFame/SkeletonCard.svelte';
+	import SkeletonCard from '#lib/components/HallOfFame/SkeletonCard.svelte';
 	import { Button, Input, Label } from 'flowbite-svelte';
 	import { enhance } from '$app/forms';
-	import MessageCard from '$lib/components/HallOfFame/MessageCard.svelte';
+	import MessageCard from '#lib/components/HallOfFame/MessageCard.svelte';
 
 	export let data: PageData;
 

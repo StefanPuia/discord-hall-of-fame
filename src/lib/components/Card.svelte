@@ -1,5 +1,5 @@
 <script lang="ts">
-	import PlaceholderImage from '$lib/components/App/_PlaceholderImage.svelte';
+	import PlaceholderImage from '#lib/components/App/_PlaceholderImage.svelte';
 	import type { Snippet } from 'svelte';
 
 	let {

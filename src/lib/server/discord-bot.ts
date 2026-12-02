@@ -1,17 +1,12 @@
 import { Attachment, Message, REST, Routes } from 'discord.js';
-import { env } from '$env/dynamic/private';
-import { discordGuildMapper } from '$lib/mappers';
+import { DISCORD_BOT_TOKEN, DISCORD_BOT_ID, DISCORD_OWNERS } from '$app/env/private';
+import { discordGuildMapper } from '#lib/mappers.ts';
 import dayjs from 'dayjs';
-import type { DiscordGuild, HofMessage } from '$lib/types';
-import { formatDate } from '$lib/display';
+import type { DiscordGuild, HofMessage } from '#lib/types.ts';
+import { formatDate } from '#lib/display.ts';
 
-const cache: {
-	botGuilds: DiscordGuild[] | null;
-} = {
-	botGuilds: null
-};
-
-const rest = new REST({ authPrefix: 'Bot' }).setToken(env.DISCORD_BOT_TOKEN);
+const cache: { botGuilds: DiscordGuild[] | null } = { botGuilds: null };
+const rest = new REST({ authPrefix: 'Bot' }).setToken(DISCORD_BOT_TOKEN!);
 
 export const getBotGuilds = async () => {
 	if (!cache.botGuilds) {
@@ -28,7 +23,7 @@ export const getMessage = async (channelId: string, messageId: string): Promise<
 
 export const getMessages = async (channelId: string): Promise<HofMessage[]> => {
 	const messages = (await rest.get(Routes.channelMessages(channelId))) as Message[];
-	return messages.filter((m) => m.author.id === env.DISCORD_BOT_ID).map(mapMessage);
+	return messages.filter((m) => m.author.id === DISCORD_BOT_ID).map(mapMessage);
 };
 
 export const postMessage = async (
@@ -37,21 +32,13 @@ export const postMessage = async (
 	image: ArrayBufferLike
 ): Promise<HofMessage> => {
 	const discordMessage = (await rest.post(Routes.channelMessages(channelId), {
-		files: [
-			{
-				data: Buffer.from(image),
-				name: 'image.jpg'
-			}
-		],
+		files: [{ data: Buffer.from(image), name: 'image.jpg' }],
 		body: {
 			content: `**${message.title}**\n*${formatDate(message.date)}*`
 		}
 	})) as Message;
-	return {
-		...message,
-		exists: true,
-		discordId: discordMessage.id
-	};
+
+	return { ...message, exists: true, discordId: discordMessage.id };
 };
 
 export const updateMessage = async (
@@ -95,5 +82,5 @@ const mapMessage = (message: Message): HofMessage => {
 };
 
 export const isUserOwner = (user?: App.Locals['user']) => {
-	return (env.DISCORD_OWNERS || '').split(',').includes(user?.discordId || '-1');
+	return (DISCORD_OWNERS || '').split(',').includes(user?.discordId || '-1');
 };

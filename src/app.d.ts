@@ -1,11 +1,10 @@
 // See https://kit.svelte.dev/docs/types#app
 // for information about these interfaces
 
-/// <reference types="svelte-adapter-azure-swa" />
 /// <reference types="lucia" />
 /// <reference types="./lib/types" />
 
-import type { DiscordGuild } from '$lib/types';
+import type { DiscordGuild } from '#lib/types.ts';
 
 declare global {
 	namespace App {

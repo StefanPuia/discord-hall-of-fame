@@ -4,12 +4,12 @@ import {
 	getPostsByChannel,
 	getServer,
 	type PostDoc
-} from '$lib/server/database';
+} from '#lib/server/database.ts';
 
 export const getGuildChannel = async (guildId: string) => {
 	const channel = await getServer(guildId);
 	if (!channel) {
-		throw error(404, { message: 'server not configured', code: 'SERVER_NOT_CONFIGURED' });
+		throw error(404, 'server not configured', { code: 'SERVER_NOT_CONFIGURED' });
 	}
 	return channel?.hofChannelId;
 };

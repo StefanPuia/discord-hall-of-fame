@@ -1,12 +1,12 @@
-import { getGuildChannel } from '$lib/server/repository';
+import { getGuildChannel } from '#lib/server/repository.ts';
 import type { Actions, PageServerLoad } from './$types';
-import { correlate } from '$lib/server/messages';
-import { deleteMessage, postMessage, updateMessage } from '$lib/server/discord-bot';
+import { correlate } from '#lib/server/messages.ts';
+import { deleteMessage, postMessage, updateMessage } from '#lib/server/discord-bot.ts';
 import dayjs from 'dayjs';
 import { redirect } from '@sveltejs/kit';
-import { backupMessage } from '$lib/server/backup';
-import { createPost, deletePost, updatePost } from '$lib/server/database';
-import { uploadHofImage } from '$lib/server/blob-service';
+import { backupMessage } from '#lib/server/backup.ts';
+import { createPost, deletePost, updatePost } from '#lib/server/database.ts';
+import { uploadHofImage } from '#lib/server/blob-service.ts';
 
 export const load: PageServerLoad = async ({ params: { serverId, postId } }) => {
 	const guildChannel = await getGuildChannel(serverId);

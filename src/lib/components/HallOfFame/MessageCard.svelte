@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { HofMessage } from '$lib/types';
-	import { formatDate } from '$lib/display';
-	import Card from '$lib/components/Card.svelte';
+	import type { HofMessage } from '#lib/types.ts';
+	import { formatDate } from '#lib/display.ts';
+	import Card from '#lib/components/Card.svelte';
 	import { Badge } from 'flowbite-svelte';
 
 	export let message: HofMessage;

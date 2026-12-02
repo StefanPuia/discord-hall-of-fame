@@ -1,9 +1,9 @@
-import { auth, discordAuth } from '$lib/server/lucia.js';
+import { auth, discordAuth } from '#lib/server/lucia.js';
 import { type RequestEvent } from '@sveltejs/kit';
 import { PermissionsBitField, REST, Routes } from 'discord.js';
-import { getBotGuilds } from '$lib/server/discord-bot';
-import type { DiscordGuild } from '$lib/types';
-import { User, type UserDoc } from '$lib/server/database';
+import { getBotGuilds } from '#lib/server/discord-bot.ts';
+import type { DiscordGuild } from '#lib/types.ts';
+import { User, type UserDoc } from '#lib/server/database.ts';
 import { generateIdFromEntropySize } from 'lucia';
 import { OAuth2RequestError } from 'arctic';
 
@@ -47,7 +47,7 @@ export async function GET(event: RequestEvent): Promise<Response> {
 		const session = await auth.createSession(user._id, { guilds: commonGuilds });
 		const sessionCookie = auth.createSessionCookie(session.id);
 		event.cookies.set(sessionCookie.name, sessionCookie.value, {
-			path: '.',
+			path: '/',
 			...sessionCookie.attributes
 		});
 

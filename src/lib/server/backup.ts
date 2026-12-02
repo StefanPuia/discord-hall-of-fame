@@ -1,6 +1,6 @@
-import type { HofMessage } from '$lib/types';
-import { uploadHofImage } from '$lib/server/blob-service';
-import { createPost } from '$lib/server/database';
+import type { HofMessage } from '#lib/types.ts';
+import { uploadHofImage } from '#lib/server/blob-service.ts';
+import { createPost } from '#lib/server/database.ts';
 
 export const backupMessage = async (
 	channelId: string,

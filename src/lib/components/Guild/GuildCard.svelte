@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { Avatar } from 'flowbite-svelte';
-	import type { DiscordGuild } from '$lib/types';
+	import type { DiscordGuild } from '#lib/types.ts';
 	import { resolve } from '$app/paths';
 
 	let { guild }: { guild: DiscordGuild | undefined } = $props();
 </script>
 
 {#if guild}
-	<a href={resolve(`/${guild.id}`)}>
+	<a href={resolve('/(auth)/[serverId=integer]', { serverId: guild.id })}>
 		<div class="flex items-center space-x-4">
 			<Avatar
 				src="https://cdn.discordapp.com/icons/{guild.id}/{guild.icon}.webp"

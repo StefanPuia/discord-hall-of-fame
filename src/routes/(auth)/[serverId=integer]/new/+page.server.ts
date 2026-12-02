@@ -1,9 +1,9 @@
-import { getGuildChannel } from '$lib/server/repository';
+import { getGuildChannel } from '#lib/server/repository.ts';
 import type { Actions } from './$types';
-import { postMessage } from '$lib/server/discord-bot';
+import { postMessage } from '#lib/server/discord-bot.ts';
 import dayjs from 'dayjs';
 import { error, redirect } from '@sveltejs/kit';
-import { backupMessage } from '$lib/server/backup';
+import { backupMessage } from '#lib/server/backup.ts';
 
 export const actions: Actions = {
 	create: async ({ params: { serverId }, request }) => {

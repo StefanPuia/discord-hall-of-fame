@@ -1,6 +1,6 @@
 import type { LayoutServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { isUserOwner } from '$lib/server/discord-bot';
+import { isUserOwner } from '#lib/server/discord-bot.ts';
 
 export const load: LayoutServerLoad = async ({ locals }) => {
 	if (!locals.user) {

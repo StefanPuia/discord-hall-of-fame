@@ -1,5 +1,5 @@
 import { error, redirect, type RequestEvent } from '@sveltejs/kit';
-import { auth } from '$lib/server/lucia';
+import { auth } from '#lib/server/lucia.ts';
 
 export async function POST(event: RequestEvent) {
 	if (!event.locals.session) {
@@ -9,7 +9,7 @@ export async function POST(event: RequestEvent) {
 	await auth.invalidateSession(event.locals.session.id);
 	const sessionCookie = auth.createBlankSessionCookie();
 	event.cookies.set(sessionCookie.name, sessionCookie.value, {
-		path: '.',
+		path: '/',
 		...sessionCookie.attributes
 	});
 	redirect(302, '/login');

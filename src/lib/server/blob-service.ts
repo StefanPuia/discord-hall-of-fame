@@ -1,11 +1,11 @@
-import { env } from '$env/dynamic/private';
+import { BLOB_STORAGE_ACCOUNT, BLOB_STORAGE_KEY } from '$app/env/private';
 import {
 	BlobSASPermissions,
 	BlobServiceClient,
 	StorageSharedKeyCredential
 } from '@azure/storage-blob';
 import * as crypto from 'crypto';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 
 const createContainerClient = () => {
 	if (dev) {
@@ -13,14 +13,12 @@ const createContainerClient = () => {
 			'uploads'
 		);
 	} else {
-		const keyCredential = new StorageSharedKeyCredential(
-			env.BLOB_STORAGE_ACCOUNT,
-			env.BLOB_STORAGE_KEY
-		);
+		const keyCredential = new StorageSharedKeyCredential(BLOB_STORAGE_ACCOUNT!, BLOB_STORAGE_KEY!);
 		const blobServiceClient = new BlobServiceClient(
-			`https://${env.BLOB_STORAGE_ACCOUNT}.blob.core.windows.net`,
+			`https://${BLOB_STORAGE_ACCOUNT}.blob.core.windows.net`,
 			keyCredential
 		);
+
 		return blobServiceClient.getContainerClient('uploads');
 	}
 };

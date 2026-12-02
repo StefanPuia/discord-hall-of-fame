@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '../app.css';
-	import HeadContent from '$lib/components/App/_HeadContent.svelte';
+	import HeadContent from '#lib/components/App/_HeadContent.svelte';
 </script>
 
 <svelte:head>

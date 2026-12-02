@@ -1,8 +1,8 @@
 import { Lucia } from 'lucia';
 import { MongodbAdapter } from '@lucia-auth/adapter-mongodb';
 import { Discord } from 'arctic';
-import { env } from '$env/dynamic/private';
-import { Session, User } from '$lib/server/database';
+import { DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, BASE_URL } from '$app/env/private';
+import { Session, User } from '#lib/server/database.ts';
 
 const adapter = new MongodbAdapter(Session, User);
 
@@ -20,8 +20,8 @@ export const auth = new Lucia(adapter, {
 });
 
 export const discordAuth = new Discord(
-	env.DISCORD_CLIENT_ID,
-	env.DISCORD_CLIENT_SECRET,
-	`${env.BASE_URL}/login/discord/callback`
+	DISCORD_CLIENT_ID!,
+	DISCORD_CLIENT_SECRET!,
+	`${BASE_URL}/login/discord/callback`
 );
 export const DISCORD_SCOPES = ['identify', 'guilds'];

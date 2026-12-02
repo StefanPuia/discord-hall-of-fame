@@ -2,8 +2,8 @@
 	import { Button, Navbar, NavBrand } from 'flowbite-svelte';
 	import Logo from './_Logo.svelte';
 	import { page } from '$app/state';
-	import GuildCard from '$lib/components/Guild/GuildCard.svelte';
-	import type { DiscordGuild } from '$lib/types';
+	import GuildCard from '#lib/components/Guild/GuildCard.svelte';
+	import type { DiscordGuild } from '#lib/types.ts';
 
 	let serverId = $derived(page.params.serverId);
 	let guild: DiscordGuild | undefined = $derived(

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import GuildCard from '$lib/components/Guild/GuildCard.svelte';
-	import type { DiscordGuild } from '$lib/types';
+	import GuildCard from '#lib/components/Guild/GuildCard.svelte';
+	import type { DiscordGuild } from '#lib/types.ts';
 
 	let { guilds }: { guilds: DiscordGuild[] } = $props();
 </script>
