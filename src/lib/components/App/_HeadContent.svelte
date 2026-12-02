@@ -15,9 +15,9 @@
 <Navbar fluid class="border-b border-b-neutral-500">
 	<NavBrand href="/" class="flex items-center gap-2">
 		<Logo size={36} />
-		<span class="self-center text-xl font-semibold whitespace-nowrap hidden sm:block"
-			>Hall of Fame</span
-		>
+		<span class="self-center text-xl font-semibold whitespace-nowrap hidden sm:block">
+			Hall of Fame
+		</span>
 	</NavBrand>
 	{#if page.data.guilds !== undefined}
 		{#if guild}
