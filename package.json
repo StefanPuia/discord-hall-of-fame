@@ -48,7 +48,7 @@
 		"dayjs": "^1.11.20",
 		"discord.js": "^14.26.2",
 		"lucia": "^3.2.2",
-		"mongodb": "^7.1.1"
+		"mongodb": "^8.0.0"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",
